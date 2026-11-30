@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>CloudExpense - Quản Lý Chi Tiêu (2324802010117)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <h1>CloudExpense — Hệ Thống Quản Lý Chi Tiêu Cá Nhân</h1>
+        <div class="badge">SV: Phạm Trần Văn Sơn | MSSV: 2324802010117 | VPS: vps-2324802010117</div>
+    </div>
+    <div class="container">
+        <div id="alertBox" class="msg"></div>
+        <div id="authSection" class="card" style="max-width:460px;margin:30px auto;">
+            <div class="tabs">
+                <button id="tabLogin" class="tab-btn active" onclick="switchTab('login')">Đăng nhập</button>
+                <button id="tabRegister" class="tab-btn" onclick="switchTab('register')">Đăng ký tài khoản</button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="loginUser" required placeholder="vanson117"></div>
+                <div class="form-group"><label>Mật khẩu</label><input type="password" id="loginPass" required placeholder="Nhập mật khẩu"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập hệ thống</button>
+            </form>
+            <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+                <div class="form-group"><label>Họ và tên</label><input type="text" id="regFullName" required placeholder="Phạm Trần Văn Sơn"></div>
+                <div class="form-group"><label>Tên đăng nhập (>= 3 ký tự)</label><input type="text" id="regUser" required placeholder="vanson117"></div>
+                <div class="form-group"><label>Mật khẩu (>= 6 ký tự - lưu băm)</label><input type="password" id="regPass" required placeholder="Ít nhất 6 ký tự"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Đăng ký tài khoản</button>
+            </form>
+        </div>
+        <div id="appSection" class="hidden">
+            <div class="summary-bar">
+                <div>Xin chào, <strong id="userDisplay"></strong>! <span style="color:#475569;font-size:13px;">(VPS: 192.168.100.10 — Nginx Reverse Proxy)</span></div>
+                <div style="display:flex;align-items:center;gap:16px;">
+                    <div>Tổng chi tiêu: <span id="totalDisplay" class="total-amount">0 đ</span></div>
+                    <button class="btn btn-secondary" onclick="handleLogout()">Đăng xuất</button>
+                </div>
+            </div>
+            <div class="card">
+                <h3 id="formTitle" style="margin-top:0;color:#0f3460;">Thêm khoản chi tiêu mới</h3>
+                <form id="expenseForm" onsubmit="handleSaveExpense(event)">
+                    <input type="hidden" id="expId">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nội dung khoản chi</label><input type="text" id="expTitle" required placeholder="Cà phê học nhóm"></div>
+                        <div class="form-group"><label>Danh mục</label>
+                            <select id="expCategory"><option>Ăn uống</option><option>Học tập</option><option>Di chuyển</option><option>Sinh hoạt</option><option>Khác</option></select>
+                        </div>
+                        <div class="form-group"><label>Số tiền (VNĐ)</label><input type="number" id="expAmount" min="1000" step="500" required placeholder="35000"></div>
+                        <div class="form-group"><label>Ngày chi</label><input type="date" id="expDate" required></div>
+                    </div>
+                    <div class="form-group"><label>Ghi chú</label><input type="text" id="expNote" placeholder="Ghi chú thêm"></div>
+                    <div style="display:flex;gap:8px;">
+                        <button type="submit" id="saveBtn" class="btn btn-primary">Lưu khoản chi</button>
+                        <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden" onclick="resetForm()">Hủy sửa</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h3 style="margin-top:0;color:#0f3460;">Danh sách khoản chi tiêu</h3>
+                <table>
+                    <thead><tr><th>Ngày</th><th>Nội dung</th><th>Danh mục</th><th>Số tiền</th><th>Ghi chú</th><th style="width:130px;">Thao tác</th></tr></thead>
+                    <tbody id="expenseTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
